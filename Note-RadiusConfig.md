@@ -4,7 +4,7 @@
   - https://www.wikidsystems.com/support/how-to/how-to-configure-pam-radius-in-ubuntu/
 
 ```
-docker run -tid --name freeradius -e RADIUS_LISTEN_IP=* -e RADIUS_CLIENTS=secret@127.0.0.1,secret@172.17.0.0/16 -p 1812:1812/udp -p 1813:1813/udp tpdock/freeradius
+docker run -tid --name freeradius -e RADIUS_LISTEN_IP=* -v /srv/ovpn/radius/users:/etc/freeradius/users -e RADIUS_CLIENTS=secret@127.0.0.1,secret@172.17.0.0/16 -p 1812:1812/udp -p 1813:1813/udp tpdock/freeradius
 ```
 ### Config
 
