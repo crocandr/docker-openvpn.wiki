@@ -3,4 +3,5 @@ How to use pages:
 
 
 My Notes for developing:
+  - [[Auth sources|Note-AuthSources]] - password, google auth
   - [[Radius config|Note-RadiusConfig]]
