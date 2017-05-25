@@ -2,10 +2,20 @@
 
   - https://wiki.freeradius.org/guide/Basic-configuration-HOWTO
   - https://www.wikidsystems.com/support/how-to/how-to-configure-pam-radius-in-ubuntu/
+  - https://vorkbaard.nl/setup-openvpn-with-google-authenticator-on-ubuntu-12-04-lts-server/
 
+### Containers
+
+Radius:
 ```
 docker run -tid --name freeradius -e RADIUS_LISTEN_IP=* -v /srv/ovpn/radius/users:/etc/freeradius/users -e RADIUS_CLIENTS=secret@127.0.0.1,secret@172.17.0.0/16 -p 1812:1812/udp -p 1813:1813/udp tpdock/freeradius
 ```
+
+Openvpn:
+```
+docker run -tid --privileged --name=openvpn --net=host -v /srv/ovpn/config:/etc/openvpn -e RADIUS_SERVER=172.17.0.2 -e RADIUS_SECRET=secret croc/openvpn /opt/start.sh
+```
+
 ### Config
 
 #### Radius server
