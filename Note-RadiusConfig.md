@@ -13,7 +13,7 @@ docker run -tid --name freeradius -e RADIUS_LISTEN_IP=* -v /srv/ovpn/radius/user
 
 Openvpn:
 ```
-docker run -tid --privileged --name=openvpn --net=host -v /srv/ovpn/config:/etc/openvpn -e RADIUS_SERVER=172.17.0.2 -e RADIUS_SECRET=secret croc/openvpn /opt/start.sh
+docker run -tid --privileged --name=openvpn --net=host -v /srv/ovpn/config:/etc/openvpn -e RADIUS_SERVER=127.0.0.1 -e RADIUS_SECRET=secret croc/openvpn /opt/start.sh
 ```
 
 ### Config
@@ -48,11 +48,11 @@ auth-user-pass
 
 Test for radius auth:
 ```
-# echo "User-Name=user1,User-Password=user1" | radclient 172.17.0.2 auth secret -s -x
-Sending Access-Request of id 226 to 172.17.0.2 port 1812
+# echo "User-Name=user1,User-Password=user1" | radclient 127.0.0.1 auth secret -s -x
+Sending Access-Request of id 226 to 127.0.0.1 port 1812
         User-Name = "user1"
         User-Password = "user1"
-rad_recv: Access-Accept packet from host 172.17.0.2 port 1812, id=226, length=20
+rad_recv: Access-Accept packet from host 127.0.0.1 port 1812, id=226, length=20
 
            Total approved auths:  1
              Total denied auths:  0
@@ -66,7 +66,7 @@ If you see `Access-Accept` and `Total approved auths:  1` the radius works fine 
 ```
 127.0.0.1       secret             1
 #other-server    other-secret       3
-172.17.0.2  secret      3
+127.0.0.1  secret      3
 ```
 
 **User/Pass login**
