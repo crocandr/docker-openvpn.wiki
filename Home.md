@@ -1,5 +1,5 @@
 How to use pages:
-  - Radius
+  - [[Radius]]
 
 
 My Notes for developing:
