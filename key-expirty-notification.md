@@ -31,6 +31,7 @@ for oldkeyline in $( docker exec -ti 879 /opt/list-old-keys.sh )
 do
   tm=$( echo "$oldkeyline" | awk '{ print $1,$2,$3 }' )
   name=$( echo "$oldkeyline" | awk '{ print $4 }' | cut -f1 -d'-' )
-  docker exec -ti 879 /opt/mail.rb -x $MAIL_SERVER -t $name@mycompany.com -s "$MAIL_SUBJECT" -f "$MAIL_FROM" -m "You vpn key valid for: $tm"
+  echo -e "Hi! \n You vpn key valid for: $tm \n Please renew your vpn key before it expires. \n https://vpn.mycompany.com/renew \n Admin Team" > /tmp/mail.txt
+  docker exec -ti 879 /opt/mail.rb -x $MAIL_SERVER -t $name@mycompany.com -s "$MAIL_SUBJECT" -f "$MAIL_FROM" -m /tmp/mail.txt
 done
 ```
