@@ -15,7 +15,7 @@ Example output:
 
 How to send a notification email?
 ```
-docker exec -ti 879 /opt/mail.rb -x 192.168.10.254 -t mymail@mycompany.com -s "VPN key notification" -f noreply-system@mycompany.com -m "Your vpn key will be expired in 2 days."
+docker exec -ti openvpn /opt/mail.rb -x 192.168.10.254 -t mymail@mycompany.com -s "VPN key notification" -f noreply-system@mycompany.com -m "Your vpn key will be expired in 2 days."
 ```
 
 
@@ -27,7 +27,7 @@ MAIL_SERVER="192.168.10.254"
 MAIL_SUBJECT="VPN key expiry notification"
 MAIL_FROM="noreply-system@mycompany.com"
 
-for oldkeyline in $( docker exec -ti 879 /opt/list-old-keys.sh )
+for oldkeyline in $( docker exec -ti openvpn /opt/list-old-keys.sh )
 do
   tm=$( echo "$oldkeyline" | awk '{ print $1,$2,$3 }' )
   name=$( echo "$oldkeyline" | awk '{ print $4 }' | cut -f1 -d'-' )
