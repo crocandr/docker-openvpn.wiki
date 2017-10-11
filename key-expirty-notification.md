@@ -2,7 +2,7 @@
 
 How to list old keys?
 ```
-docker exec -ti 879 /opt/list-old-keys.sh
+docker exec -ti openvpn /opt/list-old-keys.sh
 ```
 
 Example output:
@@ -32,6 +32,6 @@ do
   tm=$( echo "$oldkeyline" | awk '{ print $1,$2,$3 }' )
   name=$( echo "$oldkeyline" | awk '{ print $4 }' | cut -f1 -d'-' )
   echo -e "Hi! \n You vpn key valid for: $tm \n Please renew your vpn key before it expires. \n https://vpn.mycompany.com/renew \n Admin Team" > /tmp/mail.txt
-  docker exec -ti 879 /opt/mail.rb -x $MAIL_SERVER -t $name@mycompany.com -s "$MAIL_SUBJECT" -f "$MAIL_FROM" -m /tmp/mail.txt
+  docker exec -ti openvpn /opt/mail.rb -x $MAIL_SERVER -t $name@mycompany.com -s "$MAIL_SUBJECT" -f "$MAIL_FROM" -m /tmp/mail.txt
 done
 ```
