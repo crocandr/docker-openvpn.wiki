@@ -15,7 +15,7 @@ Example output:
 
 How to send a notification email?
 ```
-docker exec -ti openvpn /opt/mail.rb -x 192.168.10.254 -t mymail@mycompany.com -s "VPN key notification" -f noreply-system@mycompany.com -m "Your vpn key will be expired in 2 days."
+docker exec -ti OpenVPN /opt/mail.rb -x 192.168.10.254 -t mymail@mycompany.com -s "VPN key notification" -f noreply-system@mycompany.com -m "Your VPN key will be expired in 2 days."
 ```
 
 
