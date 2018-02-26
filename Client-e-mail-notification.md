@@ -1,5 +1,14 @@
-# How to notify the VPN users before their keys will be expired
+# Key expiry notification
 
+How to notify the VPN users before their keys will be expired?
+
+This example sends an email to the user before the VPN key will be expired.
+The user will get an email several times depends how many times run the `list-old-keys.sh`. (I recommend, run every weekend, maybe this is the most optimal.)
+How knows this script the user's email address? This is a very good question. :) The recommended way is, the key name is an alias to the user email address/username. (example: bigjohn -> bigjohn@mycompany.com, bjohn -> bjohn@mycompany.com)
+
+Sorry, I don't have time and skill to make a key manager web page. :(
+
+Example:
 ```
 #!/bin/bash
 
