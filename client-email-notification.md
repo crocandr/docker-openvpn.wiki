@@ -30,7 +30,7 @@ else
     # clear formatting
     key2=$( tr -dc '[[:print:]]' <<< "$key" )
     echo "sending notice message to $key2@yourdomain.com ..."
-    docker exec $CONTAINER /opt/mail.rb --server 192.168.10.254 --mailto slezsaka@yourdomain.com --subject "TEST - VPN key expiry notice - $key2" --from system-noreply@yourdomain.com --message "Your VPN key will be expired soon. Do not forget to renew on https://vpnmanagement.yoursite.com site. Have a nice day!"
+    docker exec $CONTAINER /opt/mail.rb --server 192.168.10.254 --mailto $key2@yourdomain.com --subject "VPN key expiry notice" --from system-noreply@yourdomain.com --message "Your VPN key will be expired soon. Do not forget to renew on https://vpnmanagement.yoursite.com site. Have a nice day!"
   done
   exit 1
 fi
