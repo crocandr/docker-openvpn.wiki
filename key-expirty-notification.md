@@ -7,10 +7,10 @@ docker exec -ti openvpn /opt/list-old-keys.sh
 
 Example output:
 ```
- 12 day(s) left user1-conf.ovpn
- 0 day(s) left user2-conf.ovpn
- -1 day(s) left user3-conf.ovpn
- -9 day(s) left user4-conf.ovpn
+ 12 day(s) left user1.crt
+ 0 day(s) left user2.crt
+ -1 day(s) left user3.crt
+ -9 day(s) left user4.crt
 ```
 
 How to send a notification email?
