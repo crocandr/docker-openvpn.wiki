@@ -2,6 +2,30 @@
 
 ## Windows
 
+On Windows 10, the "Smart Multi-Homed Name Resolution" occurs some problems often on the OpenVPN clients.
+How to disable this feature?
+
+Maybe the easiest with a registry file.
+Run this file and restart the computer.
+
+`disable-smart-dns.reg`:
+```
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient]
+"DisableSmartNameResolution"=dword:00000001
+```
+
+... and/or enable this option in the ovpn config file:
+```
+block-outside-dns
+```
+
+Other informations:
+  - https://www.bestvpn.com/privacy-news/warning-windows-10-vpn-users-big-risk-dns-leak/
+  - https://medium.com/@ValdikSS/beware-of-windows-10-dns-resolver-and-dns-leaks-5bc5bfb4e3f1
+  - https://arador.com/fix-openvpn-block-outside-dns-problems-windows-10/
+
 ## Linux
 
 https://askubuntu.com/questions/359299/dns-issues-on-ubuntu-12-04-with-openvpn
