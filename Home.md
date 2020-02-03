@@ -13,3 +13,6 @@ My Notes for developing:
 
 Error checking:
   - [[Openvpn ERROR checking|openvpn-error-checking]] - how to check some openvpn errors
+
+Alternatives:
+  - [[PiVPN|pivpn]] - a good alternative without docker (native)
