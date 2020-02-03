@@ -1,6 +1,7 @@
 # PiVPN
 
-PiVPN is a good solution if you wouldn't like to use docker.
+PiVPN (https://pivpn.dev/) is a good solution if you wouldn't like to use docker.
+
 
 ## Install
 ```
